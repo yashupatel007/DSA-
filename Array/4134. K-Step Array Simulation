@@ -1,0 +1,30 @@
+link - https://leetcode.com/problems/k-step-array-simulation/description/
+TC- O(N)
+SC-O(N)
+code-
+
+class Solution {
+public:
+    vector<int> simulateArray(vector<int>& nums, int k) {
+        int n=nums.size();
+        for(int steps=0;steps<k;steps++)
+        {
+            vector<int>update=nums;
+            for(int i=0;i<n;i++)
+            {
+                // condition -1 
+                    if(i!=0 && nums[i]>nums[i-1])
+                    {
+                        update[i]++;
+                    }
+                // condition-2
+                    if(i!=n-1 && nums[i]<=nums[i+1])
+                    {
+                        update[i]--;
+                    } 
+            }
+            nums=update;
+        }
+        return nums;
+    }
+};
