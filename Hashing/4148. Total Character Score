@@ -1,0 +1,21 @@
+link - https://leetcode.com/problems/total-character-score/description/
+TC - O(N)
+SC - O(1)
+code- 
+
+class Solution {
+public:
+    int calculateScore(string word, string chars, vector<int>& limits) {
+        unordered_map<char,int>mp;
+        for(char& c:word)
+            mp[c]++;
+        
+        int n=chars.size();
+        int sum=0;
+        for(int i=0;i<n;i++)
+        {
+            sum+=min(mp[chars[i]],limits[i]);
+        }
+        return sum;
+    }
+};
