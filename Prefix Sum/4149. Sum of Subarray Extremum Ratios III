@@ -1,0 +1,28 @@
+Link - https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iii/description/
+TC - O(N)
+SC - O(1)
+code- 
+
+class Solution {
+public:
+    // APPROACH - only same number make ratio 1 other make 0 , in [2,2,5,2,2,2]
+    // [2,2] - make 2(2+1)/2= 3
+    // [5]- make =1 
+    // [2,2,2]- make - 3(3+1)/2 = 6  so ans = 6+1+3=10 , instead of calc. with formula we use streak
+    long long extremumRatioSum(vector<int>& nums) {
+        int n=nums.size();
+        long long streak=1;
+        long long sum=1;
+
+        for(int i=1;i<n;i++)
+        {
+            if(nums[i]==nums[i-1])
+                streak++;   // incr. got same no.
+            else
+                streak=1;   // reset , got diff no.
+
+            sum+=streak;
+        }
+        return sum;
+    }
+};
