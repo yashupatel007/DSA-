@@ -1,0 +1,59 @@
+Link - https://leetcode.com/problems/maximum-score-with-switching-and-decay-penalties-i/description/
+TC-O(N^2)
+SC-O(N^2)
+code- 
+
+class Solution {
+public:
+
+    bool visited[1001][3][1001];
+    long long dp[1001][3][1001];
+
+    long long solve(int i, int prev, int k, vector<vector<int>>& events,
+                    vector<vector<int>>& tc, vector<int>& decay) {
+                        int n=events.size();
+
+                        if(i==n)
+                            return 0;
+                        
+                        if(visited[i][prev][k])
+                            return dp[i][prev][k];
+                        
+                        visited[i][prev][k]=true;
+
+                        long long ans=LLONG_MIN;
+
+                        for(int curr=0;curr<3;curr++)
+                        {
+                            long long score=events[i][curr];
+
+                            if (curr == prev) {
+                                score -= 1LL * decay[curr] * k;
+                                score += solve(i + 1, curr, k + 1, events, tc, decay);
+                            } 
+                            else {
+                                score -= tc[prev][curr];
+                                score += solve(i + 1, curr, 1, events, tc, decay);
+                             }
+
+                             ans = max(ans, score);
+                            }
+
+                            return dp[i][prev][k] = ans;
+                        }
+                    
+
+    long long maxScore(vector<vector<int>>& events, vector<vector<int>>& transitionCost, vector<int>& decay) {
+        memset(visited,false,sizeof(visited));  // resize the visited
+
+        long long ans=LLONG_MIN;
+
+        // try starting in each state (0, 1, 2) with streak k = 1
+        for(int s=0;s<3;s++)
+        {
+            long long score= events[0][s]+solve(1,s,1,events, transitionCost, decay);
+            ans=max(ans,score);
+        }
+        return ans;
+    }
+};
