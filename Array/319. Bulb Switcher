@@ -1,0 +1,10 @@
+link - https://leetcode.com/problems/bulb-switcher/description/?envType=daily-question&envId=2026-12-24
+TC - O(1)
+SC - O(1)
+code-
+class Solution {
+public:
+    int bulbSwitch(int n) {
+        return sqrt(n);
+    }
+};
