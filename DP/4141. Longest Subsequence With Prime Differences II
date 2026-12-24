@@ -1,0 +1,63 @@
+link - https://leetcode.com/problems/longest-subsequence-with-prime-differences-ii/description/
+TC - O(N^2)
+SC- O(N)
+code -
+
+class Solution {
+public:
+    inline static vector<bool>isPrime;
+
+    void sieve()
+    {
+        if(!isPrime.empty())    return;
+        isPrime.assign(1e7+1,true);
+        isPrime[0]=false;
+        isPrime[1]=false;
+
+        for(int i=2; i*i<=1e7 ; i++)
+        {
+            if(isPrime[i])
+            {
+                for(int j=i*i ;j<=1e7 ;j+=i)
+                {
+                    isPrime[j]=false;
+                }
+            }
+        }
+
+    }
+
+    int solve(int i,vector<int>& dp,vector<int>& nums)
+    {
+        if(i==nums.size())
+            return 0;
+        
+        if(dp[i]!=-1)
+            return dp[i];
+        
+        int best=1;
+        for(int j=i+1;j<nums.size();j++)
+        {
+            if(isPrime[abs(nums[j]-nums[i])])
+            {
+                best=max(best,(1+solve(j,dp,nums)));
+            }
+        }
+        return dp[i]=best;
+    }
+
+    int longestGoodSubsequence(vector<int>& nums) {
+
+        sieve();
+        int n=nums.size();
+        vector<int>dp(n,-1);
+        int maxi=1;
+
+        for(int i=0;i<n;i++)
+        {
+            int res=solve(i,dp,nums);
+            maxi=max(maxi,res);
+        }
+        return maxi;
+    }
+};
