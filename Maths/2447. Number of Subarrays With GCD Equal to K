@@ -1,0 +1,25 @@
+link - https://leetcode.com/problems/number-of-subarrays-with-gcd-equal-to-k/description/
+TC - O(N^2 * log(max(M)))
+SC- O(1)
+code- 
+
+class Solution {
+public:
+    int subarrayGCD(vector<int>& nums, int k) {
+        
+        int n=nums.size();
+        int count=0;
+
+        for(int l=0;l<n;l++)
+        {
+            int g=nums[l];
+            for(int r=l;r<n;r++)
+            {
+                g=gcd(g,nums[r]);
+                if(g==k)    count++;
+                else if(g<k)    break;  // break early as we can't incr. gcd
+            }
+        }
+        return count;
+    }
+};
