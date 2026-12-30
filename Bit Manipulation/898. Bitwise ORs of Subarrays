@@ -1,0 +1,30 @@
+link - https://leetcode.com/problems/bitwise-ors-of-subarrays/description/
+TC - O(N * 32)
+SC - O(32)
+
+code- 
+class Solution {
+public:
+    int subarrayBitwiseORs(vector<int>& arr) {
+        int n=arr.size();
+
+        unordered_set<int>prev;
+        unordered_set<int>curr;
+        unordered_set<int>s;
+        for(int i=0;i<n;i++)
+        {
+            // take this one and OR with previous one
+            for(const int& pre:prev)    // set maximum size is 32
+            {
+                curr.insert(arr[i] | pre);
+                s.insert(arr[i] | pre);
+            }
+            prev=curr;
+            curr.clear();
+            s.insert(arr[i]);
+            prev.insert(arr[i]);
+            
+        }
+        return s.size();
+    }
+};
