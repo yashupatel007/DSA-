@@ -1,0 +1,33 @@
+link - https://leetcode.com/problems/find-subarray-with-bitwise-or-closest-to-k/description/
+TC - O(N * log(max(nums);
+SC - O(30) = O(1)
+code-
+
+class Solution {
+public:
+    int minimumDifference(vector<int>& nums, int k) {
+        // approach same as leetcode 898 , just delete s(global set) & update ans on the spot
+        int n=nums.size();
+        int ans=INT_MAX;
+
+        unordered_set<int>prev;
+        unordered_set<int>curr;
+       
+
+        for(int i=0;i<n;i++)
+        {
+            for(auto& pre:prev)
+            {
+                curr.insert(nums[i] | pre);
+                ans=min(ans,abs((nums[i] | pre)-k));
+            }
+            prev=move(curr);    // O(1)
+            curr.clear();
+
+            prev.insert(nums[i]);
+            ans=min(ans,abs(nums[i]-k));
+        }
+
+        return ans;
+    }
+};
