@@ -1,0 +1,33 @@
+link - https://leetcode.com/problems/find-a-value-of-a-mysterious-function-closest-to-target/description/
+TC - O(N * log(max(arr)))
+SC- O(1)
+code-
+
+class Solution {
+public:
+    int closestToTarget(vector<int>& arr, int target) {
+        // copy of leetcode 3171 and approach same as leetcode 898 , just delete s(global set) & update ans on the spot
+        int n=arr.size();
+        int ans=INT_MAX;
+
+        unordered_set<int>prev;
+        unordered_set<int>curr;
+       
+
+        for(int i=0;i<n;i++)
+        {
+            for(auto& pre:prev)
+            {
+                curr.insert(arr[i] & pre);
+                ans=min(ans,abs((arr[i] & pre)-target));
+            }
+            prev=move(curr);    // O(1)
+            curr.clear();
+
+            prev.insert(arr[i]);
+            ans=min(ans,abs(arr[i]-target));
+        }
+
+        return ans;
+    }
+};
