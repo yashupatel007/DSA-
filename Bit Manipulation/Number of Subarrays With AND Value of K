@@ -1,0 +1,38 @@
+link - https://leetcode.com/problems/number-of-subarrays-with-and-value-of-k/description/
+TC - O( N * log(max(nums))) = O(N * 30 )= O(N)
+SC - O(30)= O(1)
+code- 
+
+class Solution {
+public:
+    long long countSubarrays(vector<int>& nums, int k) {
+        int n=nums.size();
+
+        // Buckets: {AND value -> how many subarrays end at previous index}
+        // Max ~30 buckets at any time (AND only turns bits OFF, never ON)
+
+        unordered_map<int,int>prev;
+        long long ans=0;
+
+        for(int i=0;i<n;i++)
+        {
+            unordered_map<int,int>curr;
+            // take old bucket and do AND and update the freq
+            for(auto& prevs:prev)
+            {
+                int newAnd= nums[i] & prevs.first;
+                curr[newAnd]+=prevs.second;
+            }
+
+            // Fast O(1) swap instead of copying the whole map
+            prev=move(curr);
+            // if AND of this lets say [3] is same as newAnd add+1 otherwise add this fresh subaarray in prev
+            prev[nums[i]]+=1;
+
+            // if any AND in prev = k count it
+            if(prev.count(k))
+                ans+=prev[k];
+        }
+        return ans;
+    }
+};
