@@ -1,0 +1,23 @@
+link - https://leetcode.com/problems/number-of-subarrays-with-lcm-equal-to-k/description/
+TC -O(N^2 log(Max))
+SC -O(1)
+code- 
+
+class Solution {
+public:
+    int subarrayLCM(vector<int>& nums, int k) {
+        int n=nums.size();
+        int count=0;
+        for(int l=0;l<n;l++)
+        {
+            int running_lcm=1;
+            for(int r=l;r<n;r++)
+            {
+                running_lcm=lcm(running_lcm,nums[r]);
+                if(running_lcm==k)  count++;
+                else if(running_lcm>k)  break;
+            }
+        }
+        return count;
+    }
+};
