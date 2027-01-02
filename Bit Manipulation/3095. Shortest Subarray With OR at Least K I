@@ -1,0 +1,39 @@
+link - https://leetcode.com/problems/shortest-subarray-with-or-at-least-k-i/description/
+TC - O( N * log(max(nums)))= O(N)
+SC - O( log(max(nums))) = O(1)
+code-
+
+class Solution {
+public:
+    int minimumSubarrayLength(vector<int>& nums, int k) {
+         int n=nums.size();
+        int len=INT_MAX;
+
+        unordered_map<int,int>prev;// {OR : min Length}
+
+        for(int i=0;i<n;i++)
+        {
+            unordered_map<int,int>curr;
+            for(auto& pre:prev)
+            {
+                int currOR=(nums[i] | pre.first);
+                int currLen= pre.second+1;
+
+                if(curr.count(currOR))  // already have OR 
+                    currLen=min(curr[currOR],currLen);  // update the min lenght for the OR
+                
+                curr[currOR]=currLen;
+
+                if(currOR>=k)
+                    len=min(len,currLen);   //update the global len
+            }
+            prev=move(curr);
+            prev[nums[i]]=1;
+            if(nums[i]>=k)
+            {
+                len=min(len,1); // for len=1 size subarray
+            }
+        }
+        return len==INT_MAX ? -1 : len;
+    }
+};
