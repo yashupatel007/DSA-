@@ -1,0 +1,32 @@
+link -https://leetcode.com/problems/number-of-subarrays-with-bitwise-and-equal-to-gcd-i/description/
+TC - O(N * log^2(max(nums)));
+SC - O(log(max(nums)))=O(1)
+code-
+
+class Solution {
+public:
+    long long countSubarrays(vector<int>& nums) {
+        int n=nums.size();
+        long long ans=0;
+        
+        map<pair<int,int>,int>prev;   // {{AND , GCD}, feq}
+        for(int i=0;i<n;i++)
+        {
+            map<pair<int,int>,int>curr;
+            for(auto& pre:prev)
+            {
+                int newAND= nums[i] & pre.first.first;
+                int newGCD= gcd(nums[i],pre.first.second);
+
+                curr[{newAND,newGCD}]+=pre.second;
+
+                if(newAND==newGCD)
+                    ans+=pre.second;
+            }
+            curr[{nums[i],nums[i]}]++;
+            ans++;  // for gcd = AND = nums[i]
+            prev=move(curr);
+        }        
+        return ans;
+    }
+};
